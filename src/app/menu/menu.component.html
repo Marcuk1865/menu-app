@@ -1,0 +1,38 @@
+<div class="menu-page">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <ul class="sidebar__list">
+      @for (section of menuService.sections(); track section.id) {
+        <li
+          class="sidebar__item"
+          [class.sidebar__item--active]="section.id === menuService.activeSection().id"
+          (click)="selectSection(section)"
+        >
+          <span class="sidebar__arrow">›</span>
+          {{ section.name }}
+        </li>
+      }
+    </ul>
+  </aside>
+
+  <!-- Items -->
+  <main class="items">
+    @for (item of menuService.activeSection().items; track item.id) {
+      <div class="item" (click)="toggle(item.id)">
+        <label class="item__label">
+          <input
+            type="checkbox"
+            class="item__checkbox"
+            [checked]="item.checked"
+            (change)="toggle(item.id)"
+            (click)="$event.stopPropagation()"
+          />
+          <div class="item__text">
+            <span class="item__name">{{ item.name }}</span>
+            <span class="item__value">Value: {{ item.value }}</span>
+          </div>
+        </label>
+      </div>
+    }
+  </main>
+</div>

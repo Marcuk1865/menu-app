@@ -1,0 +1,21 @@
+<header class="header">
+  <div class="header__left">
+    <a class="header__logo" routerLink="/">MyApp</a>
+  </div>
+
+  @if (isMenuPage) {
+    <div class="header__meta">
+      <span class="header__section">
+        Раздел: <strong>{{ menuService.activeSection().name }}</strong>
+      </span>
+      <span class="header__badge">
+        Выбрано пунктов: <strong>{{ menuService.selectedCount() }}</strong>
+      </span>
+      <span class="header__badge">
+        Общее значение: <strong>{{ menuService.totalValue() }}</strong>
+      </span>
+    </div>
+  }
+</header>
+
+<router-outlet />
